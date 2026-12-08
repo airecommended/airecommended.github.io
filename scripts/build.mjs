@@ -549,15 +549,15 @@ function renderStationPage(site, slug, related, updatedDate, details = null) {
       + (runs ? `检测 ${runs} 次、成功 ${passed ?? 0} 次，` : "")
       + `公开在线率 ${formatUptime(site.uptime)}、平均延迟 ${formatLatency(site.latencyMs)}、收录模型 ${site.modelCount} 个，`
       + `退款${status(site.supportsRefund)}、发票${status(site.supportsInvoice)}，附接入前检查清单和同类站点。`;
-  const metric = (label, value, note) => `<div class="summary-card"><dt>${label}</dt><dd>${value}</dd><small>${note}</small></div>`;
+  const metric = (label, value, note) => `<div><dt>${label}</dt><dd>${value}</dd><small>${note}</small></div>`;
   const relatedLinks = related.map((item) => `<a href="/sites/${item.slug}/">${escapeHtml(item.name)}</a>`).join("");
   const modelChips = site.models.slice(0, 24).map((model) => `<span class="chip">${escapeHtml(model)}</span>`).join("")
     || '<span class="chip chip--quiet">未记录具体模型</span>';
   const checks = [
-    "用站点文档里的 Base URL 和模型名发一次最小请求，确认鉴权与计费正常",
-    "用平时的真实任务（长文档、代码仓库或工具调用）连续跑 20 次，记录成功率与首字等待",
-    "核对充值换算、输入输出单价、缓存计费，以及失败请求是否扣费",
-    "确认退款与开票规则、日志政策、客服入口，并准备一条备用线路"
+    ["先确认连通", "用站点文档里的 Base URL 和模型名发一次最小请求，确认鉴权与计费正常。"],
+    ["用真实任务压测", "用平时的长文档、代码仓库或工具调用连续跑 20 次，记录成功率与首字等待。"],
+    ["复算一次账单", "核对充值换算、输入输出单价、缓存计费，以及失败请求是否扣费。"],
+    ["留好退路", "确认退款与开票规则、日志政策、客服入口，并准备一条备用线路。"]
   ];
   const jsonLd = JSON.stringify({
     "@context": "https://schema.org",
@@ -570,8 +570,8 @@ function renderStationPage(site, slug, related, updatedDate, details = null) {
     ]
   }).replaceAll("<", "\\u003c");
   return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(description)}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${ORIGIN}/assets/og-image.png"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/styles.min.css"><script type="application/ld+json">${jsonLd}</script>${BAIDU_TONGJI_SCRIPT}</head><body class="directory-page"><a class="skip-link" href="#main">跳到主要内容</a><header class="topbar"><a class="wordmark" href="/"><span>API 中转站</span><strong>导航</strong></a><nav aria-label="主要导航"><a href="/#ranking">站点目录</a><a href="/#topics">模型专题</a><a href="/guides/channel-groups/">渠道类型</a><a href="/about/">关于本站</a></nav></header><main id="main"><nav class="breadcrumbs" aria-label="面包屑"><a href="/">站点目录</a><span aria-hidden="true">/</span><span aria-current="page">${escapeHtml(site.name)}</span></nav>
-<section class="directory-hero"><div><p class="eyebrow">STATION PROFILE · ${updatedDate.replaceAll("-", ".")}</p><h1>${escapeHtml(site.name)}<span>${escapeHtml(domainText || "公开站点")}</span></h1><p>${escapeHtml(description)}</p><p class="update-note">目录排名 <strong>${site.rank}</strong> · 收录日期 <strong>${formatDate(site.establishedDate)}</strong> · 数据快照 <strong>${updatedDate}</strong></p><p><a class="detail-link" href="${escapeHtml(site.url)}" target="_blank" rel="nofollow noopener">打开站点官网 ↗</a></p></div><aside><strong>${runs ? `${Math.round((successRate || 0) * 100)}%` : "--"}</strong><span>检测成功率 · ${runs ?? 0} 次检测</span></aside></section>
-<dl class="summary-grid">${metrics && metrics.rows
+<section class="directory-hero"><div><p class="eyebrow">STATION PROFILE · ${updatedDate.replaceAll("-", ".")}</p><h1>${escapeHtml(site.name)}<span>${escapeHtml(domainText || "公开站点")}</span></h1><p>${escapeHtml(description)}</p><p class="update-note">目录排名 <strong>${site.rank}</strong> · 收录日期 <strong>${formatDate(site.establishedDate)}</strong> · 数据快照 <strong>${updatedDate}</strong></p><p><a class="detail-link" href="${escapeHtml(site.url)}" target="_blank" rel="nofollow noopener">打开站点官网 ↗</a></p></div><aside><strong>${metrics && metrics.rows ? (cheapest ? `¥${cheapest.price.input}` : "--") : formatUptime(site.uptime)}</strong><span>${metrics && metrics.rows ? "最低输入价 · 每 100 万 tokens" : "公开在线率"}</span></aside></section>
+<dl class="topic-stat-grid">${metrics && metrics.rows
   ? metric("记录通道", `${metrics.rows} 条`, `${metrics.channels} 个分组`)
     + metric("输入价低至", cheapest ? `¥${cheapest.price.input}` : "—", "每 100 万 tokens")
     + metric("输出价低至", cheapestOutput ? `¥${cheapestOutput.price.output}` : "—", "每 100 万 tokens")
@@ -581,14 +581,14 @@ function renderStationPage(site, slug, related, updatedDate, details = null) {
     + metric("收录模型", `${site.modelCount} 个`, "不证明当前可用")
     + metric("用户评分", site.userRating === null ? "暂无" : `${number.format(site.userRating)} / 5`, `${site.ratingCount} 条评价`)}</dl>
 <section class="directory-note"><h2>检测记录</h2><p>检测由第三方节点周期性发起，记录的是探测点到站点的可连通情况，不等于你本地的真实体验。本站共记录 ${runs ?? 0} 次检测，成功 ${passed ?? 0} 次、失败 ${finite(detection.failed) ?? 0} 次、异常 ${finite(detection.errors) ?? 0} 次${detection.latestAt ? `，最近一次检测时间 ${String(detection.latestAt).slice(0, 10)}` : ""}。样本量与检测时间都会影响结论，建议自己在不同时段复测。</p></section>
-<section class="directory-note"><h2>服务政策与支付</h2><div class="metric-grid"><div><dt>退款</dt><dd>${status(site.supportsRefund)}</dd></div><div><dt>发票</dt><dd>${status(site.supportsInvoice)}</dd></div><div><dt>支付方式</dt><dd>${site.paymentMethods.length ? site.paymentMethods.map(escapeHtml).join(" / ") : "未记录"}</dd></div><div><dt>价格通道</dt><dd>${site.priceCatalog && finite(site.priceCatalog.activeChannels) ? `${site.priceCatalog.activeChannels} 条公开通道` : "未采集"}</dd></div></div><p>政策类字段来自公开资料，可能已经变化。充值前请以站点当前页面为准，尤其是退款时限、发票类型和开票主体。</p></section>
+<section class="directory-note"><h2>服务政策与支付</h2><dl class="metric-grid"><div><dt>退款</dt><dd>${status(site.supportsRefund)}</dd></div><div><dt>发票</dt><dd>${status(site.supportsInvoice)}</dd></div><div><dt>支付方式</dt><dd>${site.paymentMethods.length ? site.paymentMethods.map(escapeHtml).join(" / ") : "未记录"}</dd></div><div><dt>价格通道</dt><dd>${site.priceCatalog && finite(site.priceCatalog.activeChannels) ? `${site.priceCatalog.activeChannels} 条公开通道` : "未采集"}</dd></div></dl><p>政策类字段来自公开资料，可能已经变化。充值前请以站点当前页面为准，尤其是退款时限、发票类型和开票主体。</p></section>
 <section class="directory-note"><h2>已记录的模型</h2><div class="chip-list">${modelChips}</div><p>模型清单只说明公开资料里提到过这些模型，不证明每条通道当前可用，也不证明参数与上下文完整。正式接入前请针对具体型号测试。</p></section>
-${metrics && metrics.rows ? `<section class="directory-note" id="pricing"><h2>逐模型报价</h2><p>下表来自公开采集的通道报价，单位为人民币 / 100 万 tokens（¥/1M）。「约为官方」是该通道输入价与官方标价的比值，比值越低越便宜，但低价通常对应不同的上游渠道，不能直接当成同等服务。</p><div class="table-wrap"><table><caption>${escapeHtml(site.name)} 已记录的 ${metrics.rows} 条通道报价</caption><thead><tr><th>模型</th><th>通道</th><th>输入 ¥/1M</th><th>输出 ¥/1M</th><th>约为官方</th><th>7 天平均延迟</th><th>最近测试</th></tr></thead><tbody>${rows.slice(0, 40).map((row) => {
+${metrics && metrics.rows ? `<section class="directory-note" id="pricing"><h2>逐模型报价</h2><p>下表来自公开采集的通道报价，单位为人民币 / 100 万 tokens（¥/1M）。「约为官方」是该通道输入价与官方标价的比值，比值越低越便宜，但低价通常对应不同的上游渠道，不能直接当成同等服务。</p><div class="table-wrap"><table class="price-table"><caption class="price-caption">${escapeHtml(site.name)} 已记录的 <strong>${metrics.rows}</strong> 条通道报价</caption><thead><tr><th>模型</th><th>通道</th><th>输入 ¥/1M</th><th>输出 ¥/1M</th><th>约为官方</th><th>7 天平均延迟</th><th>最近测试</th></tr></thead><tbody>${rows.slice(0, 40).map((row) => {
   const history = (row.latencyHistory || []).map((point) => Number(point.avgLatencyMs)).filter(Number.isFinite);
   const avg = history.length ? history.reduce((sum, value) => sum + value, 0) / history.length : null;
   return `<tr><td>${escapeHtml(modelName(row.modelSlug))}</td><td>${escapeHtml(row.channel || "—")}</td><td>${Number.isFinite(row.price?.input) ? `¥${row.price.input}` : "—"}</td><td>${Number.isFinite(row.price?.output) ? `¥${row.price.output}` : "—"}</td><td>${ratioPct(row)}</td><td>${avg === null ? "—" : formatLatency(avg)}</td><td>${row.lastTestResult === "pass" ? "通过" : row.lastTestResult === "fail" ? "未通过" : "—"}</td></tr>`;
 }).join("")}</tbody></table></div><p>记录条数超过 40 时只展示前 40 条；完整报价页由运营方持续更新。报价会随上游调整，下单前请以站点账单页为准。</p></section>` : ""}
-<section class="directory-note"><h2>接入前建议完成的四项检查</h2><ol class="test-list">${checks.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ol></section>
+<section class="directory-note"><h2>接入前建议完成的四项检查</h2><ol class="test-list">${checks.map(([title, detail]) => `<li><strong>${escapeHtml(title)}</strong><span>${escapeHtml(detail)}</span></li>`).join("")}</ol></section>
 <section class="directory-note"><h2>同类站点</h2><p>${relatedLinks || "暂无同类记录"}</p><p><a href="/#ranking">返回完整站点目录 →</a></p></section>
 </main><footer class="footer"><p>AI 中转站导航 · 站点档案</p><a href="#main">返回顶部 ↑</a></footer></body></html>`;
 }

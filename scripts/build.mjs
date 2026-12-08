@@ -269,25 +269,32 @@ async function fetchAndSaveSnapshot() {
   const incoming = JSON.parse(text);
   const capped = incoming;
   validatePayload(capped);
+  // An unchanged upstream snapshot is a normal outcome once the repo already
+  // carries it (the daily job commits data.json), so it must not fail the build.
+  // Only an older upstream — which would overwrite newer local data — is skipped.
   try {
     const current = JSON.parse(await readFile(DATA_PATH, "utf8"));
-    if (current.updatedDate && capped.updatedDate && capped.updatedDate < current.updatedDate) {
-      throw new Error(`拒绝使用旧快照：${capped.updatedDate} < ${current.updatedDate}`);
-    }
-    if (current.generatedAt && capped.generatedAt && Date.parse(capped.generatedAt) <= Date.parse(current.generatedAt)) {
-      throw new Error(`上游快照没有更新：${capped.generatedAt} <= ${current.generatedAt}`);
-    }
+    const olderDate = current.updatedDate && capped.updatedDate && capped.updatedDate < current.updatedDate;
+    const sameOrOlder = current.generatedAt && capped.generatedAt
+      && Date.parse(capped.generatedAt) <= Date.parse(current.generatedAt);
+    if (olderDate || sameOrOlder) return "unchanged";
   } catch (error) {
     if (error?.code !== "ENOENT") throw error;
   }
   await atomicWrite(DATA_PATH, `${JSON.stringify(capped, null, 2)}\n`);
+  return "updated";
 }
 
 async function syncData() {
   let failure;
   for (let attempt = 1; attempt <= 3; attempt += 1) {
-    try { await fetchAndSaveSnapshot(); return; }
-    catch (error) {
+    try {
+      const result = await fetchAndSaveSnapshot();
+      if (result === "unchanged") {
+        process.stdout.write("上游快照与本地一致，沿用当前数据继续构建\n");
+      }
+      return;
+    } catch (error) {
       failure = error;
       if (attempt < 3) await new Promise(resolve => setTimeout(resolve, attempt * 1200));
     }

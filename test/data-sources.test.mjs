@@ -15,13 +15,17 @@ test('旧数据库补全模型和检测，不覆盖较新榜单指标', () => {
   assert.deepEqual(result.sites[0].models, ['GPT', 'gpt-5']);
   assert.equal(result.updatedDate, '2026-09-15');
 });
-test('新数据库可更新明确的 false 和零值；保留所有独有站点', () => {
+test('新数据库可更新明确的 false 和零值，但不扩增站点名录', () => {
   const newer = { ...row, updatedAt: '2026-09-16', rankingUpdatedAt: '2026-09-16', uptime: 0 };
   const result = mergeSources(primary, { updatedAt: newer.updatedAt, sites: [newer, { ...newer, slug: 'b', domain: 'b.example', name: 'B' }] });
-  assert.equal(result.sites.length, 2);
+  // Membership comes from the upstream snapshot; the local export only enriches
+  // rows that are already listed. Otherwise the directory can only grow, which is
+  // how this site ended up with 12,000 thin entries.
+  assert.equal(result.sites.length, 1);
   assert.equal(result.sites[0].uptime, 0);
   assert.equal(result.sites[0].supportsRefund, false);
   assert.equal(result.sites[0].rank, 20);
+  assert.ok(!result.sites.some(site => site.name === 'B'));
 });
 test('快照不含账户、凭据、原始响应或访问者信息；完整目录已生成', async () => {
   try {
@@ -33,7 +37,10 @@ test('快照不含账户、凭据、原始响应或访问者信息；完整目�
   }
   const merged = JSON.parse(await readFile(new URL('../combined-data.json', import.meta.url), 'utf8'));
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-  assert.ok(merged.sites.length >= 10000, `旧站点未保留，当前仅有 ${merged.sites.length} 家`);
-  assert.match(html, /AI API 站点目录/);
+  // The directory is bounded by the upstream snapshot, not by whatever the site
+  // once published, so a runaway pool should fail loudly here.
+  assert.ok(merged.sites.length >= 500 && merged.sites.length <= 3000, `站点池异常：${merged.sites.length} 家`);
+  assert.ok(merged.sites.every(site => site.name && site.url), '每条收录都必须有名称和链接');
+  assert.match(html, /站点目录/);
   assert.ok(merged.sources.length >= 1);
 });

@@ -19,7 +19,11 @@ export function mergeSources(primary, database) {
     const key = identity(row);
     let site = index.get(key) || hosts.get(row.domain);
     const exists = Boolean(site);
-    if (!site) { site = { rank: Number.MAX_SAFE_INTEGER, sources: [] }; sites.push(site); }
+    // Membership is decided by the upstream snapshot, not by the local export.
+    // Adding every database row turned ~1,000 real stations into a 12,000-row
+    // directory whose extra entries carried no metrics, models or description —
+    // the bulk of the site became thin, auto-generated listings.
+    if (!site) continue;
     const newer = time(row.updatedAt) >= primaryTime;
     for (const field of ['name', 'url', 'description', 'establishedDate', 'userRating', 'ratingCount', 'supportsRefund', 'supportsInvoice', 'modelCount']) {
       if (present(row[field]) && (newer || !present(site[field]))) site[field] = row[field];

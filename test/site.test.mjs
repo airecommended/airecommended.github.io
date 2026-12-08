@@ -19,7 +19,7 @@ async function htmlFiles(directory = root) {
   return nested.flat();
 }
 
-test("首页展示1000家简短卡片及来源日期", async () => {
+test("首页展示每页 100 家的简短卡片及来源日期", async () => {
   const html = await text("index.html");
   const data = JSON.parse(await text("combined-data.json"));
   assert.match(html, /<title>AI 中转站导航｜[^<]*中转站目录[^<]*<\/title>/);
@@ -28,9 +28,9 @@ test("首页展示1000家简短卡片及来源日期", async () => {
   assert.match(html, new RegExp(`更新时间：<strong><time datetime="${data.updatedDate}">`));
   assert.doesNotMatch(html, /本次构建/);
   assert.match(html, /"ItemList"/);
-  assert.equal((html.match(/class="station-card"/g) || []).length, Math.min(1000, data.sites.length));
+  assert.equal((html.match(/class="station-card"/g) || []).length, Math.min(100, data.sites.length));
   assert.doesNotMatch(html, /class="station-highlight"|class="metric-grid"/);
-  assert.match(html, /每页 1000 家/);
+  assert.match(html, /每页 100 家/);
 });
 
 test("榜单文字不小于 14px 且站点行使用交替配色", async () => {
@@ -45,12 +45,12 @@ test("榜单文字不小于 14px 且站点行使用交替配色", async () => {
 
 test("分页覆盖所有站点且没有重复或遗漏", async () => {
   const data = JSON.parse(await text("combined-data.json"));
-  const total = Math.ceil(data.sites.length / 1000);
+  const total = Math.ceil(data.sites.length / 100);
   const ids = [];
   for (let page = 1; page <= total; page++) {
     const html = await text(page === 1 ? "index.html" : `page/${page}/index.html`);
     const entries = [...html.matchAll(/class="station-card" id="rank-(\d+)"/g)].map(m => Number(m[1]));
-    assert.equal(entries.length, Math.min(1000, data.sites.length - (page - 1) * 1000));
+    assert.equal(entries.length, Math.min(100, data.sites.length - (page - 1) * 100));
     ids.push(...entries);
   }
   assert.deepEqual(ids, Array.from({ length: data.sites.length }, (_, i) => i + 1));

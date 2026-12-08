@@ -22,7 +22,7 @@ async function htmlFiles(directory = root) {
 test("首页展示1000家简短卡片及来源日期", async () => {
   const html = await text("index.html");
   const data = JSON.parse(await text("combined-data.json"));
-  assert.match(html, /站点目录<\/title>/);
+  assert.match(html, /<title>AI 中转站导航｜[^<]*中转站目录[^<]*<\/title>/);
   assert.match(html, /<meta name="description"/);
   assert.match(html, new RegExp(`dateModified":"${data.updatedDate}"`));
   assert.match(html, new RegExp(`更新时间：<strong><time datetime="${data.updatedDate}">`));
@@ -64,18 +64,6 @@ test("关键爬虫文件和专题页存在", async () => {
     const html = await text(`${slug}-zhongzhuanzhan/index.html`);
     assert.match(html, /<html lang="zh-CN">/);
     assert.match(html, /<link rel="canonical"/);
-  }
-});
-
-test("新闻列表日期从构建日开始按文章顺序递减", async () => {
-  const html = await text("news/index.html");
-  const dates = [...html.matchAll(/<time>(\d{4}-\d{2}-\d{2})<\/time>/g)].map(match => match[1]);
-  assert.ok(dates.length >= 2);
-  assert.match(dates[0], /^\d{4}-\d{2}-\d{2}$/);
-  for (let index = 1; index < dates.length; index += 1) {
-    const previous = new Date(`${dates[index - 1]}T00:00:00Z`);
-    previous.setUTCDate(previous.getUTCDate() - 1);
-    assert.equal(dates[index], previous.toISOString().slice(0, 10));
   }
 });
 

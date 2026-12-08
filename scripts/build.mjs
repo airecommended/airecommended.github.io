@@ -2,6 +2,7 @@ import { mkdir, readFile, readdir, rename, rm, writeFile } from "node:fs/promise
 import path from "node:path";
 import { detectionSummary } from "./detection-summary.mjs";
 import { mergeSources } from "./data-sources.mjs";
+import { loadModelLeaderboards, loadSiteDetails, siteMetrics } from "./extra-data.mjs";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 
@@ -28,6 +29,9 @@ const BAIDU_TONGJI_SCRIPT = [
 ].join("\n");
 const DISPLAY_DATE = process.env.SITE_DATE || new Date().toISOString().slice(0, 10);
 const PAGE_SIZE = 100;
+let MODEL_NAMES = new Map();
+let SITE_DETAILS = {};
+function modelName(slug) { return MODEL_NAMES.get(slug) || String(slug || "").replace(/(\d)/g, " $1").trim(); }
 let sourceSummary = "";
 const SHOULD_SYNC = process.argv.includes("--sync");
 const number = new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 1 });
@@ -327,8 +331,11 @@ function renderSite(site, slug = "") {
   const summary = site.description ? descriptionSummary(site.description, 66)
     : detection ? detection.text
     : site.models.length ? `收录 ${site.models.slice(0, 3).join('、')} 等模型，可前往站点了解接入方式。` : '公开站点目录收录，可前往站点查看服务介绍。';
-  const detail = detection ? `${detection.text} 最近检测 ${DISPLAY_DATE}`
-    : site.legacyFoot || (site.supportsRefund ? '支持退款' : site.paymentMethods.slice(0, 2).join(' / ') || '公开站点资料');
+  const priced = (SITE_DETAILS[slug]?.models || []).filter((row) => Number.isFinite(row.price?.input));
+  const cheapest = priced.length ? priced.slice().sort((a, b) => a.price.input - b.price.input)[0] : null;
+  const priceHint = cheapest ? `输入价 ¥${cheapest.price.input}/1M（约官方 ${(cheapest.officialPriceRatio?.input * 100).toFixed(1)}%）` : '';
+  const detail = priceHint ? `${priceHint} · ${detection ? detection.text : '逐模型报价'}` : (detection ? `${detection.text} 最近检测 ${DISPLAY_DATE}`
+    : site.legacyFoot || (site.supportsRefund ? '支持退款' : site.paymentMethods.slice(0, 2).join(' / ') || '公开站点资料'));
   return `<article class="station-card" id="rank-${site.rank}" aria-labelledby="station-${site.rank}"><div class="compact-card-top"><span class="catalog-number">${String(site.rank).padStart(4, '0')}</span><span class="catalog-kind">${detection ? '检测统计' : '公开站点'}</span></div><h2 id="station-${site.rank}">${slug ? `<a href="/sites/${slug}/">${escapeHtml(site.name)}</a> <a class="detail-link" href="${escapeHtml(site.url)}" target="_blank" rel="nofollow noopener" aria-label="打开 ${escapeHtml(site.name)} 官网">官网 ↗</a>` : `<a href="${escapeHtml(site.url)}" target="_blank" rel="nofollow noopener">${escapeHtml(site.name)} <span aria-hidden="true">↗</span></a>`}</h2><p class="compact-description">${escapeHtml(descriptionSummary(summary, 84))}</p><p class="compact-card-foot">${escapeHtml(detail)}</p></article>`;
 }
 
@@ -452,7 +459,7 @@ async function cleanOldPages(totalPages) {
     .map((entry) => rm(path.join(PAGE_ROOT, entry.name), { recursive: true, force: true })));
 }
 
-const STATION_PAGE_LIMIT = 600;
+const STATION_PAGE_LIMIT = 400;
 
 function stationSlug(site) {
   // Prefer the stable profile slug used by the upstream site link, then a real domain,
@@ -475,15 +482,25 @@ function stationSlug(site) {
   return cleaned || `station-${site.rank}`;
 }
 
-function buildStationSlugs(sites) {
+function buildStationSlugs(sites, measuredDetails = {}) {
   const slugByRank = new Map();
   const used = new Set();
   const usedIdentity = new Set();
+  // Sites with per-model measurements get a profile first: those pages can show
+  // real prices, a seven-day latency curve and the last test result. Stations that
+  // only have a one-line description come second, and empty rows get none.
+  const measured = [];
+  const described = [];
   for (const site of sites) {
-    if (slugByRank.size >= STATION_PAGE_LIMIT) break;
+    const slug = stationSlug(site);
     const runs = site.detection ? finite(site.detection.runs) : null;
-    const substantial = (runs && runs > 0) || (site.description && site.modelCount > 0);
-    if (!substantial) continue;
+    const hasDetails = Boolean(measuredDetails?.[slug]);
+    if (hasDetails || (runs && runs > 0)) measured.push(site);
+    else if (site.description && site.modelCount > 0) described.push(site);
+  }
+  const ordered = [...measured, ...described];
+  for (const site of ordered) {
+    if (slugByRank.size >= STATION_PAGE_LIMIT) break;
     const slug = stationSlug(site);
     // Two upstream records can describe the same station; keep the better-ranked one only.
     const identity = (site.domain || site.name || "").toLowerCase().replace(/^www\./, "");
@@ -495,7 +512,7 @@ function buildStationSlugs(sites) {
   return slugByRank;
 }
 
-function renderStationPage(site, slug, related, updatedDate) {
+function renderStationPage(site, slug, related, updatedDate, details = null) {
   const canonical = `${ORIGIN}/sites/${slug}/`;
   const detection = site.detection || {};
   const runs = finite(detection.runs);
@@ -503,11 +520,28 @@ function renderStationPage(site, slug, related, updatedDate) {
   const successRate = runs && passed !== null ? passed / runs : null;
   const domainText = site.domain && !/hvoyai\.com$/.test(site.domain) ? site.domain : "";
   const titleLabel = domainText ? `${site.name}（${domainText}）` : `${site.name}（收录第 ${site.rank} 位）`;
-  const title = `${titleLabel} 中转站怎么样｜检测成功率、在线率与政策（${updatedDate.replaceAll("-", ".")}）`;
-  const description = `${site.name}（${domainText || "公开站点"}）的中转站档案：`
-    + (runs ? `检测 ${runs} 次、成功 ${passed ?? 0} 次，` : "")
-    + `公开在线率 ${formatUptime(site.uptime)}、平均延迟 ${formatLatency(site.latencyMs)}、收录模型 ${site.modelCount} 个，`
-    + `退款${status(site.supportsRefund)}、发票${status(site.supportsInvoice)}，附接入前检查清单和同类站点。`;
+  const rows = details?.models || [];
+  const metrics = details ? siteMetrics(details) : null;
+  const priced = rows.filter((row) => Number.isFinite(row.price?.input));
+  const cheapest = priced.slice().sort((a, b) => a.price.input - b.price.input)[0] || null;
+  const cheapestOutput = priced.slice().sort((a, b) => a.price.output - b.price.output)[0] || null;
+  const ratioPct = (row) => {
+    const ratio = row?.officialPriceRatio?.input;
+    return Number.isFinite(ratio) ? `${(ratio * 100).toFixed(1)}%` : "—";
+  };
+  const titleSuffix = metrics && metrics.rows
+    ? `${metrics.models} 个模型报价、延迟与测试记录`
+    : "检测成功率、在线率与政策";
+  const title = `${titleLabel} 中转站怎么样｜${titleSuffix}（${updatedDate.replaceAll("-", ".")}）`;
+  const description = metrics && metrics.rows
+    ? `${site.name}（${domainText || "公开站点"}）的中转站档案：记录 ${metrics.rows} 条通道报价、${metrics.models} 个模型，`
+      + (cheapest ? `输入价最低 ¥${cheapest.price.input}/1M（约为官方 ${ratioPct(cheapest)}），` : "")
+      + (metrics.medianLatencyMs ? `近 7 天样本延迟中位数 ${formatLatency(metrics.medianLatencyMs)}，` : "")
+      + `最近 ${metrics.tests} 次测试通过 ${metrics.passed} 次；含退款发票政策与接入检查清单。`
+    : `${site.name}（${domainText || "公开站点"}）的中转站档案：`
+      + (runs ? `检测 ${runs} 次、成功 ${passed ?? 0} 次，` : "")
+      + `公开在线率 ${formatUptime(site.uptime)}、平均延迟 ${formatLatency(site.latencyMs)}、收录模型 ${site.modelCount} 个，`
+      + `退款${status(site.supportsRefund)}、发票${status(site.supportsInvoice)}，附接入前检查清单和同类站点。`;
   const metric = (label, value, note) => `<div class="summary-card"><dt>${label}</dt><dd>${value}</dd><small>${note}</small></div>`;
   const relatedLinks = related.map((item) => `<a href="/sites/${item.slug}/">${escapeHtml(item.name)}</a>`).join("");
   const modelChips = site.models.slice(0, 24).map((model) => `<span class="chip">${escapeHtml(model)}</span>`).join("")
@@ -530,10 +564,23 @@ function renderStationPage(site, slug, related, updatedDate) {
   }).replaceAll("<", "\\u003c");
   return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(description)}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${ORIGIN}/assets/og-image.png"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/styles.min.css"><script type="application/ld+json">${jsonLd}</script>${BAIDU_TONGJI_SCRIPT}</head><body class="directory-page"><a class="skip-link" href="#main">跳到主要内容</a><header class="topbar"><a class="wordmark" href="/"><span>API 中转站</span><strong>导航</strong></a><nav aria-label="主要导航"><a href="/#ranking">站点目录</a><a href="/#topics">模型专题</a><a href="/guides/channel-groups/">渠道类型</a><a href="/about/">关于本站</a></nav></header><main id="main"><nav class="breadcrumbs" aria-label="面包屑"><a href="/">站点目录</a><span aria-hidden="true">/</span><span aria-current="page">${escapeHtml(site.name)}</span></nav>
 <section class="directory-hero"><div><p class="eyebrow">STATION PROFILE · ${updatedDate.replaceAll("-", ".")}</p><h1>${escapeHtml(site.name)}<span>${escapeHtml(domainText || "公开站点")}</span></h1><p>${escapeHtml(description)}</p><p class="update-note">目录排名 <strong>${site.rank}</strong> · 收录日期 <strong>${formatDate(site.establishedDate)}</strong> · 数据快照 <strong>${updatedDate}</strong></p><p><a class="detail-link" href="${escapeHtml(site.url)}" target="_blank" rel="nofollow noopener">打开站点官网 ↗</a></p></div><aside><strong>${runs ? `${Math.round((successRate || 0) * 100)}%` : "--"}</strong><span>检测成功率 · ${runs ?? 0} 次检测</span></aside></section>
-<dl class="summary-grid">${metric("公开在线率", formatUptime(site.uptime), "来自公开快照")}${metric("平均延迟", formatLatency(site.latencyMs), "探测点差异较大")}${metric("收录模型", `${site.modelCount} 个`, "不证明当前可用")}${metric("用户评分", site.userRating === null ? "暂无" : `${number.format(site.userRating)} / 5`, `${site.ratingCount} 条评价`)}</dl>
+<dl class="summary-grid">${metrics && metrics.rows
+  ? metric("记录通道", `${metrics.rows} 条`, `${metrics.channels} 个分组`)
+    + metric("输入价低至", cheapest ? `¥${cheapest.price.input}` : "—", "每 100 万 tokens")
+    + metric("输出价低至", cheapestOutput ? `¥${cheapestOutput.price.output}` : "—", "每 100 万 tokens")
+    + metric("7 天延迟中位数", metrics.medianLatencyMs ? formatLatency(metrics.medianLatencyMs) : "—", `${metrics.tests} 条测试记录`)
+  : metric("公开在线率", formatUptime(site.uptime), "来自公开快照")
+    + metric("平均延迟", formatLatency(site.latencyMs), "探测点差异较大")
+    + metric("收录模型", `${site.modelCount} 个`, "不证明当前可用")
+    + metric("用户评分", site.userRating === null ? "暂无" : `${number.format(site.userRating)} / 5`, `${site.ratingCount} 条评价`)}</dl>
 <section class="directory-note"><h2>检测记录</h2><p>检测由第三方节点周期性发起，记录的是探测点到站点的可连通情况，不等于你本地的真实体验。本站共记录 ${runs ?? 0} 次检测，成功 ${passed ?? 0} 次、失败 ${finite(detection.failed) ?? 0} 次、异常 ${finite(detection.errors) ?? 0} 次${detection.latestAt ? `，最近一次检测时间 ${String(detection.latestAt).slice(0, 10)}` : ""}。样本量与检测时间都会影响结论，建议自己在不同时段复测。</p></section>
 <section class="directory-note"><h2>服务政策与支付</h2><div class="metric-grid"><div><dt>退款</dt><dd>${status(site.supportsRefund)}</dd></div><div><dt>发票</dt><dd>${status(site.supportsInvoice)}</dd></div><div><dt>支付方式</dt><dd>${site.paymentMethods.length ? site.paymentMethods.map(escapeHtml).join(" / ") : "未记录"}</dd></div><div><dt>价格通道</dt><dd>${site.priceCatalog && finite(site.priceCatalog.activeChannels) ? `${site.priceCatalog.activeChannels} 条公开通道` : "未采集"}</dd></div></div><p>政策类字段来自公开资料，可能已经变化。充值前请以站点当前页面为准，尤其是退款时限、发票类型和开票主体。</p></section>
 <section class="directory-note"><h2>已记录的模型</h2><div class="chip-list">${modelChips}</div><p>模型清单只说明公开资料里提到过这些模型，不证明每条通道当前可用，也不证明参数与上下文完整。正式接入前请针对具体型号测试。</p></section>
+${metrics && metrics.rows ? `<section class="directory-note" id="pricing"><h2>逐模型报价</h2><p>下表来自公开采集的通道报价，单位为人民币 / 100 万 tokens（¥/1M）。「约为官方」是该通道输入价与官方标价的比值，比值越低越便宜，但低价通常对应不同的上游渠道，不能直接当成同等服务。</p><div class="table-wrap"><table><caption>${escapeHtml(site.name)} 已记录的 ${metrics.rows} 条通道报价</caption><thead><tr><th>模型</th><th>通道</th><th>输入 ¥/1M</th><th>输出 ¥/1M</th><th>约为官方</th><th>7 天平均延迟</th><th>最近测试</th></tr></thead><tbody>${rows.slice(0, 40).map((row) => {
+  const history = (row.latencyHistory || []).map((point) => Number(point.avgLatencyMs)).filter(Number.isFinite);
+  const avg = history.length ? history.reduce((sum, value) => sum + value, 0) / history.length : null;
+  return `<tr><td>${escapeHtml(modelName(row.modelSlug))}</td><td>${escapeHtml(row.channel || "—")}</td><td>${Number.isFinite(row.price?.input) ? `¥${row.price.input}` : "—"}</td><td>${Number.isFinite(row.price?.output) ? `¥${row.price.output}` : "—"}</td><td>${ratioPct(row)}</td><td>${avg === null ? "—" : formatLatency(avg)}</td><td>${row.lastTestResult === "pass" ? "通过" : row.lastTestResult === "fail" ? "未通过" : "—"}</td></tr>`;
+}).join("")}</tbody></table></div><p>记录条数超过 40 时只展示前 40 条；完整报价页由运营方持续更新。报价会随上游调整，下单前请以站点账单页为准。</p></section>` : ""}
 <section class="directory-note"><h2>接入前建议完成的四项检查</h2><ol class="test-list">${checks.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ol></section>
 <section class="directory-note"><h2>同类站点</h2><p>${relatedLinks || "暂无同类记录"}</p><p><a href="/#ranking">返回完整站点目录 →</a></p></section>
 </main><footer class="footer"><p>AI 中转站导航 · 站点档案</p><a href="#main">返回顶部 ↑</a></footer></body></html>`;
@@ -573,7 +620,11 @@ async function build() {
   const updatedDate = normalizeDate(payload.updatedDate) || new Date().toISOString().slice(0, 10);
   const normalizedSites = payload.sites.map(normalizeSite).sort((a, b) => a.rank - b.rank);
   const sites = rankSites(normalizedSites);
-  const slugByRank = buildStationSlugs(sites);
+  const siteDetails = await loadSiteDetails();
+  const leaderboards = await loadModelLeaderboards();
+  MODEL_NAMES = new Map(Object.entries(leaderboards.models).map(([slug, model]) => [slug, model.name || slug]));
+  SITE_DETAILS = siteDetails.sites;
+  const slugByRank = buildStationSlugs(sites, siteDetails.sites);
   const totalPages = Math.ceil(sites.length / PAGE_SIZE);
   const topicPages = TOPICS.flatMap(topic => {
     const matches = sites.filter(site => topicMatches(site, topic));
@@ -602,7 +653,7 @@ async function build() {
       .slice(0, 6)
       .map((item) => ({ slug: slugByRank.get(item.rank) || "", name: item.name }))
       .filter((item) => item.slug);
-    await atomicWrite(path.join(ROOT, "sites", slug, "index.html"), minifyHtml(renderStationPage(site, slug, related, updatedDate)));
+    await atomicWrite(path.join(ROOT, "sites", slug, "index.html"), minifyHtml(renderStationPage(site, slug, related, updatedDate, siteDetails.sites[slug])));
   }
   // Drop profiles for stations that left the directory so no orphan pages stay live.
   try {

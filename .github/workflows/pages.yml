@@ -43,13 +43,13 @@ jobs:
 
       - name: Commit refreshed data snapshot
         run: |
-          if git diff --quiet -- data.json; then
+          if git diff --quiet -- data.json model-leaderboards.json relay-site-details.json; then
             echo "data.json 没有变化"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json
+          git add data.json model-leaderboards.json relay-site-details.json
           git commit -m "chore: update data snapshot [skip ci]"
           git push origin HEAD:main
 

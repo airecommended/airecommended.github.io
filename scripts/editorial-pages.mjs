@@ -41,7 +41,7 @@ function channelGroupsContent() {
 function layout({ title, description, pathname, content, source = "", article = false }) {
   const canonical = `${ORIGIN}${pathname.endsWith("/") ? pathname : `${pathname}/`}`;
   const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@type": article ? "Article" : "WebPage", headline: title, name: title, description, url: canonical, dateModified: BUILD_DATE }).replaceAll("<", "\\u003c");
-  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | API 中转站推荐</title><meta name="description" content="${description.replaceAll('"', '&quot;')}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${title.replaceAll('"', '&quot;')}"><meta property="og:description" content="${description.replaceAll('"', '&quot;')}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${ORIGIN}/assets/og-image.png"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/styles.min.css"><script type="application/ld+json">${jsonLd}</script>${BAIDU_TONGJI_SCRIPT}</head><body class="editorial-page"><a class="skip-link" href="#main">跳到主要内容</a><header class="topbar"><a class="wordmark" href="/"><span>API 中转站</span><strong>推荐</strong></a><nav aria-label="主要导航"><a href="/">站点目录</a><a href="/guides/channel-groups/">渠道类型</a><a href="/about/">关于本站</a></nav></header><main id="main" class="editorial-shell">${content}</main><footer class="footer"><p>AI 中转站导航 · 站点目录、检测结果与渠道说明</p><a href="#main">返回顶部 ↑</a></footer></body></html>\n`;
+  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="content-language" content="zh-CN"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | API 中转站推荐</title><meta name="description" content="${description.replaceAll('"', '&quot;')}"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"><link rel="canonical" href="${canonical}"><link rel="alternate" hreflang="zh-CN" href="${canonical}"><link rel="alternate" hreflang="x-default" href="${canonical}"><meta property="og:title" content="${title.replaceAll('"', '&quot;')}"><meta property="og:description" content="${description.replaceAll('"', '&quot;')}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${ORIGIN}/assets/og-image.png"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/styles.min.css"><script type="application/ld+json">${jsonLd}</script>${BAIDU_TONGJI_SCRIPT}</head><body class="editorial-page"><a class="skip-link" href="#main">跳到主要内容</a><header class="topbar"><a class="wordmark" href="/"><span>API 中转站</span><strong>推荐</strong></a><nav aria-label="主要导航"><a href="/">站点目录</a><a href="/guides/channel-groups/">渠道类型</a><a href="/about/">关于本站</a></nav></header><main id="main" class="editorial-shell">${content}</main><footer class="footer"><p>AI 中转站导航 · 站点目录、检测结果与渠道说明</p><a href="#main">返回顶部 ↑</a></footer></body></html>\n`;
 }
 
 async function writePage(pathname, html) {
@@ -56,7 +56,7 @@ async function writePage(pathname, html) {
 const PAGES = [
   {
     path: "/guides/channel-groups",
-    title: "中转站渠道类型：官转、订阅池、Kiro 与逆向怎么区分",
+    title: "中转站渠道类型：官转、订阅池与逆向区别",
     description: "把中转站的渠道分成官转直连、订阅号池、Claude Code/Codex 专属、Vertex/Bedrock、Kiro、Antigravity 与逆向七类，说明每一类的额度来源、价格成因和对接口能力的影响。",
     content: channelGroupsContent,
   },
@@ -77,7 +77,7 @@ let sitemap = await readFile(sitemapPath, "utf8");
 const lastmod = BUILD_DATE;
 const additions = PAGES.map(page => `${page.path}/`)
   .filter(pathname => !sitemap.includes(`<loc>${ORIGIN}${pathname}</loc>`))
-  .map(pathname => `  <url><loc>${ORIGIN}${pathname}</loc><lastmod>${lastmod}</lastmod><changefreq:weekly</changefreq><priority>0.7</priority></url>`)
+  .map(pathname => `  <url><loc>${ORIGIN}${pathname}</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>`)
   .join("\n");
 sitemap = sitemap.replace("</urlset>", `${additions ? `${additions}\n` : ""}</urlset>`);
 await writeFile(sitemapPath, sitemap);

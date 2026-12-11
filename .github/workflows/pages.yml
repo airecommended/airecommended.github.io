@@ -103,3 +103,18 @@ jobs:
         id: deployment3_run
         if: steps.deployment2_run.outcome == 'failure'
         uses: actions/deploy-pages@v5
+
+  notify-indexnow:
+    needs: deploy
+    if: success()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Submit live sitemap to Bing IndexNow
+        run: |
+          sleep 15
+          rm -f sitemap.xml
+          node scripts/submit-indexnow.mjs || true

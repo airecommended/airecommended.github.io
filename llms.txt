@@ -1,0 +1,17 @@
+# AI 中转站导航（airecommended.github.io）
+
+> 收录 1105 家 AI API 中转站公开资料、连通性检测统计、7 大模型专题，以及 114 家含实测逐模型报价的深度站点档案（数据日期：2026-12-11）。
+
+## 核心入口
+- [首页：1105 家 AI 中转站完整目录](https://airecommended.github.io/)
+- [中转站渠道分组指南：官转、订阅池、Kiro 与逆向区分](https://airecommended.github.io/guides/channel-groups/)
+- [关于本站与数据口径](https://airecommended.github.io/about/)
+
+## 模型专题
+- [GPT 中转站推荐](https://airecommended.github.io/gpt-zhongzhuanzhan/)
+- [Claude 中转站推荐](https://airecommended.github.io/claude-zhongzhuanzhan/)
+- [Codex 中转站推荐](https://airecommended.github.io/codex-zhongzhuanzhan/)
+- [Gemini 中转站推荐](https://airecommended.github.io/gemini-zhongzhuanzhan/)
+- [GLM 中转站推荐](https://airecommended.github.io/glm-zhongzhuanzhan/)
+- [Qwen 中转站推荐](https://airecommended.github.io/qwen-zhongzhuanzhan/)
+- [Kimi 中转站推荐](https://airecommended.github.io/kimi-zhongzhuanzhan/)

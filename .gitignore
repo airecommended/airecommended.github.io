@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+*.tmp
+_site/
+.env
+.env.*
+data.json
+database.json
+combined-data.json
+model-leaderboards.json
+relay-site-details.json

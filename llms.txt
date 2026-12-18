@@ -1,9 +1,9 @@
 # AI 中转站导航（airecommended.github.io）
 
-> 收录 1126 家 AI API 中转站公开资料、7 大模型专题，以及 117 家含实测逐模型报价的深度站点档案（数据日期：2026-12-16）。
+> 收录 200 家 AI API 中转站公开资料、7 大模型专题，以及 105 家含实测逐模型报价的深度站点档案（数据日期：2026-12-16）。
 
 ## 核心入口
-- [首页：1126 家 AI 中转站完整目录](https://airecommended.github.io/)
+- [首页：200 家 AI 中转站推荐目录](https://airecommended.github.io/)
 - [中转站渠道分组指南：官转、订阅池、Kiro 与逆向区分](https://airecommended.github.io/guides/channel-groups/)
 - [关于本站与数据口径](https://airecommended.github.io/about/)
 

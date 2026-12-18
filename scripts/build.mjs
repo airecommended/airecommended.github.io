@@ -1,6 +1,7 @@
 import { mkdir, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { DETAILS_PATH, LEADERBOARDS_PATH, loadModelLeaderboards, loadSiteDetails, siteMetrics } from "./extra-data.mjs";
+import { normalizeDate, rankSites, safeUrl } from "./ranking.mjs";
 import { downloadSources } from "./sync-extra-data.mjs";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
@@ -99,59 +100,9 @@ function escapeHtml(value) {
     .replaceAll("'", "&#039;");
 }
 
-function safeUrl(value) {
-  try {
-    const url = new URL(String(value || ""));
-    return ["http:", "https:"].includes(url.protocol) ? url.href : "";
-  } catch {
-    return "";
-  }
-}
-
-function finite(value) {
-  if (value === null || value === undefined || value === "") return null;
-  const parsed = Number(value);
-  return Number.isFinite(parsed) ? parsed : null;
-}
-
-function normalizeBoolean(value) {
-  return value === true ? true : value === false ? false : null;
-}
-
-function normalizeDate(value) {
-  const text = String(value || "").trim();
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return "";
-  const date = new Date(`${text}T00:00:00Z`);
-  return Number.isNaN(date.valueOf()) || date.toISOString().slice(0, 10) !== text ? "" : text;
-}
-
 function formatChineseDate(value) {
   const [year, month, day] = value.split("-").map(Number);
   return `${year}年${month}月${day}日`;
-}
-
-function normalizeSite(site, index) {
-  const models = Array.isArray(site.models) ? site.models.map(String).map((item) => item.trim()).filter(Boolean) : [];
-  const payments = Array.isArray(site.paymentMethods)
-    ? site.paymentMethods.map(String).map((item) => item.trim()).filter(Boolean)
-    : [];
-  return {
-    rank: Math.max(1, Math.round(finite(site.rank) || index + 1)),
-    name: String(site.name || "未命名站点").trim(),
-    url: safeUrl(site.url),
-    description: String(site.description || "").trim(),
-    establishedDate: normalizeDate(site.establishedDate),
-    modelCount: Math.max(0, Math.round(finite(site.modelCount) || models.length)),
-    models: [...new Set(models)],
-    uptime: finite(site.uptime),
-    latencyMs: finite(site.latencyMs),
-    userRating: finite(site.userRating),
-    ratingCount: Math.max(0, Math.round(finite(site.ratingCount) || 0)),
-    paymentMethods: [...new Set(payments)],
-    supportsRefund: normalizeBoolean(site.supportsRefund),
-    supportsInvoice: normalizeBoolean(site.supportsInvoice),
-    domain: String(site.domain || "").trim(),
-  };
 }
 
 function validatePayload(payload) {
@@ -211,13 +162,6 @@ function formatLatency(value) {
 
 function status(value) {
   return value === true ? "支持" : value === false ? "不支持" : "待确认";
-}
-
-function rankSites(sites) {
-  return sites
-    .slice()
-    .sort((a, b) => a.rank - b.rank)
-    .map((site, index) => ({ ...site, sourceRank: site.rank, rank: index + 1 }));
 }
 
 function descriptionSummary(text, limit = 86) {
@@ -294,7 +238,7 @@ function renderPage({ page, totalPages, sites, allSites, updatedDate, topic = nu
     mainEntity: { '@type': 'ItemList', numberOfItems: sites.length, itemListElement: sites.map(site => ({ '@type': 'ListItem', position: site.rank, name: site.name, url: site.url })) } }).replaceAll('<', '\\u003c');
   const hero = topic
     ? `<div><p class="eyebrow">API RELAY DIRECTORY / 2026</p><h1>${escapeHtml(topic.label)}<span>模型相关站点目录</span></h1><p>按模型查找中转站，打开站点档案可查看已收录的价格与延迟。</p><p class="update-note">更新时间：<strong><time datetime="${updatedDate}">${formatDate(updatedDate)}</time></strong></p></div><aside><strong>${number.format(allSites.length)}</strong><span>个独立站点 · ${totalPages} 页</span></aside>`
-    : `<div><p class="eyebrow">API RELAY DIRECTORY / 2026</p><h1>AI 中转站导航<span><strong>${number.format(allSites.length)}</strong> 个中转站已收录，按榜单顺序排列</span></h1><p class="directory-hero__tagline">公开榜单 <i aria-hidden="true">·</i> 模型报价</p><p>按模型查找中转站，打开站点档案可查看已收录的价格与延迟。</p><p class="update-note">更新时间：<strong><time datetime="${updatedDate}">${formatDate(updatedDate)}</time></strong></p></div><aside><strong>${number.format(allSites.length)}</strong><span>站点目录 · ${totalPages} 页</span></aside>`;
+    : `<div><p class="eyebrow">API RELAY DIRECTORY / 2026</p><h1>AI 中转站导航<span><strong>${number.format(allSites.length)}</strong> 家 AI API 中转站</span></h1><p class="directory-hero__tagline">站点资料 <i aria-hidden="true">·</i> 模型报价</p><p>按模型查找中转站，打开站点档案可查看已收录的价格与延迟。</p><p class="update-note">更新时间：<strong><time datetime="${updatedDate}">${formatDate(updatedDate)}</time></strong></p></div><aside><strong>${number.format(allSites.length)}</strong><span>站点目录 · ${totalPages} 页</span></aside>`;
   return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="bytedance-verification-code" content="T89SYNrZynau25fc7R+a" /><meta http-equiv="content-language" content="zh-CN"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(description)}"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"><link rel="canonical" href="${canonical}"><link rel="alternate" hreflang="zh-CN" href="${canonical}"><link rel="alternate" hreflang="x-default" href="${canonical}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${ORIGIN}/assets/og-image.png"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/styles.min.css"><script type="application/ld+json">${schema}</script>${!topic && page === 1 ? TOUTIAO_HOME : ""}${BAIDU_TONGJI_SCRIPT}</head><body class="directory-page"><a class="skip-link" href="#main">跳到主要内容</a><header class="topbar"><a class="wordmark" href="/"><span>API 中转站</span><strong>推荐</strong></a><nav aria-label="主要导航"><a href="/#ranking">站点目录</a><a href="/#topics">模型专题</a><a href="/guides/channel-groups/">渠道类型</a><a href="/about/">关于本站</a></nav></header><main id="main">${topic ? `<nav class="breadcrumbs" aria-label="面包屑"><a href="/">站点目录</a><span>${escapeHtml(topic.label)} · 第 ${page} 页</span></nav>` : renderBreadcrumbs(page, relativeRoot(page))}<section class="directory-hero${topic ? '' : ' directory-hero--home'}">${hero}</section><nav class="directory-topics" id="topics" aria-label="模型专题"><a href="/" ${!topic ? 'aria-current="page"' : ''}>全部站点</a>${TOPICS.map(t => `<a href="/${t.slug}/" ${topic?.slug === t.slug ? 'aria-current="page"' : ''}>${escapeHtml(t.short)}</a>`).join('')}</nav><section id="ranking" class="directory-ranking"><div class="ranking-head"><h2>全部站点 <span>/ 第 ${page} 页</span></h2><p>${sites[0]?.rank || 0}–${sites.at(-1)?.rank || 0} · 每页 ${PAGE_SIZE} 家</p></div>${renderPagination(page, totalPages, pathForPage)}<div class="station-list">${sites.map((site) => renderSite(site, slugByRank.get(site.rank) || '')).join('')}</div>${renderPagination(page, totalPages, pathForPage)}</section><section id="guide" class="directory-note"><h2>用数据比较站点表现</h2><p>先按所需模型选择站点，再核对通道报价、支付方式和退款政策。</p></section><section id="faq" class="directory-note"><h2>检测结果</h2><p>部分档案列出各模型通道最近一次测试的结果。单次测试不代表长期可用性，接入前请自行复测。</p></section></main><footer class="footer"><p>API 中转站推荐 · 站点目录</p><a href="#main">返回顶部 ↑</a></footer></body></html>`;
 }
 
@@ -357,8 +301,6 @@ async function cleanOldPages(totalPages) {
     .map((entry) => rm(path.join(PAGE_ROOT, entry.name), { recursive: true, force: true })));
 }
 
-const STATION_PAGE_LIMIT = 400;
-
 function stationSlug(site) {
   // Prefer the stable profile slug used by the upstream site link, then a real domain,
   // then the station name. CJK-only names fall back to a rank-based slug.
@@ -396,7 +338,6 @@ function buildStationSlugs(sites, measuredDetails = {}) {
   }
   const ordered = [...measured, ...described];
   for (const site of ordered) {
-    if (slugByRank.size >= STATION_PAGE_LIMIT) break;
     const slug = stationSlug(site);
     // Two upstream records can describe the same station; keep the better-ranked one only.
     const identity = (site.domain || site.name || "").toLowerCase().replace(/^www\./, "");
@@ -489,7 +430,7 @@ async function build() {
   validatePayload(payload);
   const updatedDate = normalizeDate(payload.updatedDate);
   if (!updatedDate) throw new Error("站点目录日期无效");
-  const sites = rankSites(payload.sites.map(normalizeSite));
+  const sites = rankSites(payload.sites);
   const siteDetails = await loadSiteDetails();
   const leaderboards = await loadModelLeaderboards();
   MODEL_NAMES = new Map(Object.entries(leaderboards.models).map(([slug, model]) => [slug, model.name || slug]));
@@ -543,7 +484,7 @@ async function build() {
 > 收录 ${sites.length} 家 AI API 中转站公开资料、7 大模型专题，以及 ${indexedStationUrls.length} 家含实测逐模型报价的深度站点档案（数据日期：${updatedDate}）。
 
 ## 核心入口
-- [首页：${sites.length} 家 AI 中转站完整目录](${ORIGIN}/)
+- [首页：${sites.length} 家 AI 中转站推荐目录](${ORIGIN}/)
 - [中转站渠道分组指南：官转、订阅池、Kiro 与逆向区分](${ORIGIN}/guides/channel-groups/)
 - [关于本站与数据口径](${ORIGIN}/about/)
 

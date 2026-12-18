@@ -13,66 +13,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/page/3/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/page/4/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/page/5/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/page/6/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/page/7/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/page/8/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/page/9/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/page/10/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/page/11/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/page/12/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://airecommended.github.io/gpt-zhongzhuanzhan/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
@@ -80,36 +20,6 @@
   </url>
   <url>
     <loc>https://airecommended.github.io/gpt-zhongzhuanzhan/page/2/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/gpt-zhongzhuanzhan/page/3/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/gpt-zhongzhuanzhan/page/4/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/gpt-zhongzhuanzhan/page/5/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/gpt-zhongzhuanzhan/page/6/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/gpt-zhongzhuanzhan/page/7/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -127,43 +37,7 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/claude-zhongzhuanzhan/page/3/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/claude-zhongzhuanzhan/page/4/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/claude-zhongzhuanzhan/page/5/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/claude-zhongzhuanzhan/page/6/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://airecommended.github.io/codex-zhongzhuanzhan/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/codex-zhongzhuanzhan/page/2/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/codex-zhongzhuanzhan/page/3/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -175,25 +49,7 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/gemini-zhongzhuanzhan/page/2/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/gemini-zhongzhuanzhan/page/3/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://airecommended.github.io/glm-zhongzhuanzhan/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/glm-zhongzhuanzhan/page/2/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -211,13 +67,7 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/kimi-zhongzhuanzhan/page/2/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/totokenscc/</loc>
+    <loc>https://airecommended.github.io/sites/originmodelflaredev/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -229,7 +79,7 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/originmodelflaredev/</loc>
+    <loc>https://airecommended.github.io/sites/totokenscc/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -241,7 +91,7 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/linlongscom/</loc>
+    <loc>https://airecommended.github.io/sites/lingsuansi/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -253,19 +103,7 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/lingsuansi/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/chiyicncom/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/aipipepro/</loc>
+    <loc>https://airecommended.github.io/sites/linlongscom/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -277,7 +115,7 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/sudengcc/</loc>
+    <loc>https://airecommended.github.io/sites/aipipepro/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -289,55 +127,13 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/jijicc/</loc>
+    <loc>https://airecommended.github.io/sites/sudengcc/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/tokenlinknet/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/sidruneai/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/znbcodecom/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/kakouaitop/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/omniakeycom/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/yuveaicom/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/aiaimarkcom/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/tokenplayercn/</loc>
+    <loc>https://airecommended.github.io/sites/chiyicncom/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -349,13 +145,43 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/haoai/</loc>
+    <loc>https://airecommended.github.io/sites/znbcodecom/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/lingtuapinet/</loc>
+    <loc>https://airecommended.github.io/sites/omniakeycom/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/8stokencom/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/kakouaitop/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/aiaimarkcom/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/tokenlinknet/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/haoai/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -373,49 +199,13 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://airecommended.github.io/sites/tokenplayercn/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://airecommended.github.io/sites/apitryaigccn/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/vbyteai/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/8stokencom/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/sudocodeus/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/apihuanlingicu/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/memeapitop/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/yomiapicom/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/icreatai/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -427,19 +217,7 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/sicodingai/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/onepayapinet/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/xiaojinlisite/</loc>
+    <loc>https://airecommended.github.io/sites/yuveaicom/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -451,13 +229,37 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/moeapicloud/</loc>
+    <loc>https://airecommended.github.io/sites/sudocodeus/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/ccgoaiclub/</loc>
+    <loc>https://airecommended.github.io/sites/memeapitop/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/lingtuapinet/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/sicodingai/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/jijicc/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/moeapicloud/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -469,103 +271,7 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/hejuapicom/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/codekeyai/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/apiyunmengsale/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/hajimimen/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/tigouapicom/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/frameflycomcn/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/logitstokencom/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/fluxlanecn/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/portalgpteamservicescom/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/codebloomclub/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/deepclubnet/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/linsuai/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/apiyqiaiai/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/sourcesdatacom/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/apizhaocaimaoaitop/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/apimodelfernuk/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/tokenpilotsite/</loc>
+    <loc>https://airecommended.github.io/sites/vbyteai/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -577,73 +283,73 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/xaiwkapicom/</loc>
+    <loc>https://airecommended.github.io/sites/onepayapinet/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/xycaius/</loc>
+    <loc>https://airecommended.github.io/sites/linsuai/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/cookyaione/</loc>
+    <loc>https://airecommended.github.io/sites/hejuapicom/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/aixyushicom/</loc>
+    <loc>https://airecommended.github.io/sites/logitstokencom/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/aicoduk/</loc>
+    <loc>https://airecommended.github.io/sites/ccgoaiclub/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/openapishineoapp/</loc>
+    <loc>https://airecommended.github.io/sites/portalgpteamservicescom/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/wwuainet/</loc>
+    <loc>https://airecommended.github.io/sites/sidruneai/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/tbtkasia/</loc>
+    <loc>https://airecommended.github.io/sites/fluxlanecn/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/codeduoai/</loc>
+    <loc>https://airecommended.github.io/sites/tigouapicom/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/packyapiai/</loc>
+    <loc>https://airecommended.github.io/sites/deepclubnet/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/tasksetlycom/</loc>
+    <loc>https://airecommended.github.io/sites/yomiapicom/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/beiluoxixyz/</loc>
+    <loc>https://airecommended.github.io/sites/frameflycomcn/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -655,43 +361,7 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/juapinet/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/apinekocloudvip/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/datuchuicom/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/syhohocom/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/smallicexyz/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/apixuocc/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/noonooai/</loc>
+    <loc>https://airecommended.github.io/sites/apimodelfernuk/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -703,55 +373,43 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/wanweiaitop/</loc>
+    <loc>https://airecommended.github.io/sites/apiapi2cncom/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/myapiaicom/</loc>
+    <loc>https://airecommended.github.io/sites/aicoduk/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/apitkforacn/</loc>
+    <loc>https://airecommended.github.io/sites/codekeyai/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/aihangzhalecom/</loc>
+    <loc>https://airecommended.github.io/sites/codebloomclub/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/t8apicom/</loc>
+    <loc>https://airecommended.github.io/sites/xiaojinlisite/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/tianyulinkcloud/</loc>
+    <loc>https://airecommended.github.io/sites/tokenpilotsite/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/yuanmicc/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/newapidragon3apicom/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/underskyai/</loc>
+    <loc>https://airecommended.github.io/sites/xaiwkapicom/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -763,49 +421,19 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/starlinkaisitecom/</loc>
+    <loc>https://airecommended.github.io/sites/apihuanlingicu/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/routemeshai/</loc>
+    <loc>https://airecommended.github.io/sites/apiyqiaiai/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/vilaoai/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/chaowenasia/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/savorheartcom/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/apiainestracloudcom/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/zhiqiaoai/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/portdancom/</loc>
+    <loc>https://airecommended.github.io/sites/t8apicom/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -817,7 +445,61 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/yunzhouapicom/</loc>
+    <loc>https://airecommended.github.io/sites/icreatai/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/aihangzhalecom/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/noonooai/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/yuanmicc/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/hajimimen/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/apiyunmengsale/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/apixuocc/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/openapishineoapp/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/codeduoai/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/starlinkaisitecom/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -829,43 +511,19 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/apiapi2cncom/</loc>
+    <loc>https://airecommended.github.io/sites/myapiaicom/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/ntokendev/</loc>
+    <loc>https://airecommended.github.io/sites/cookyaione/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/lumibestcc/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/autorouternet/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/tkenlol/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/orbiorbicom/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://airecommended.github.io/sites/a6apiai/</loc>
+    <loc>https://airecommended.github.io/sites/apizhaocaimaoaitop/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -877,7 +535,49 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/foxrouterorg/</loc>
+    <loc>https://airecommended.github.io/sites/chaowenasia/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/sourcesdatacom/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/aixyushicom/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/packyapiai/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/vilaoai/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/newapidragon3apicom/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/tkenlol/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/autorouternet/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
@@ -889,31 +589,109 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/dragtokenscom/</loc>
+    <loc>https://airecommended.github.io/sites/xycaius/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/hetunetop/</loc>
+    <loc>https://airecommended.github.io/sites/apitkforacn/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/fluxtokenai/</loc>
+    <loc>https://airecommended.github.io/sites/underskyai/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/keda8ai/</loc>
+    <loc>https://airecommended.github.io/sites/routemeshai/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://airecommended.github.io/sites/apixaixme/</loc>
+    <loc>https://airecommended.github.io/sites/beiluoxixyz/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/tasksetlycom/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/a6apiai/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/smallicexyz/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/yunzhouapicom/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/tbtkasia/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/wanweiaitop/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/apiainestracloudcom/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/portdancom/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/tianyulinkcloud/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/foxrouterorg/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/savorheartcom/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/apinekocloudvip/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://airecommended.github.io/sites/wwuainet/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>

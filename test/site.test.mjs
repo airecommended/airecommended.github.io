@@ -43,17 +43,19 @@ test("榜单文字不小于 14px 且站点行使用交替配色", async () => {
   assert.match(css, /\.station-card:nth-child\(4n \+ 2\)/);
 });
 
-test("分页覆盖所有站点且没有重复或遗漏", async () => {
+test("分页仅覆盖推荐榜前 200 家且没有重复或遗漏", async () => {
   const data = JSON.parse(await text("data.json"));
-  const total = Math.ceil(data.sites.length / 100);
+  const count = Math.min(200, data.sites.length);
+  const total = Math.ceil(count / 100);
   const ids = [];
   for (let page = 1; page <= total; page++) {
     const html = await text(page === 1 ? "index.html" : `page/${page}/index.html`);
     const entries = [...html.matchAll(/class="station-card" id="rank-(\d+)"/g)].map(m => Number(m[1]));
-    assert.equal(entries.length, Math.min(100, data.sites.length - (page - 1) * 100));
+    assert.equal(entries.length, Math.min(100, count - (page - 1) * 100));
     ids.push(...entries);
   }
-  assert.deepEqual(ids, Array.from({ length: data.sites.length }, (_, i) => i + 1));
+  await assert.rejects(access(path.join(root, `page/${total + 1}/index.html`)), { code: "ENOENT" });
+  assert.deepEqual(ids, Array.from({ length: count }, (_, i) => i + 1));
   assert.match(await text("assets/styles.css"), /grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/);
 });
 

@@ -273,10 +273,10 @@ function minifyCss(css) {
   return `${minified}\n`;
 }
 
-function renderSitemap(totalPages, lastmodDate, topicUrls = [], stationUrls = []) {
+function renderSitemap(lastmodDate, stationUrls) {
   const urls = [
-    ...Array.from({ length: totalPages }, (_, index) => `${ORIGIN}${pagePath(index + 1)}`),
-    ...topicUrls.map(url => `${ORIGIN}${url}`),
+    `${ORIGIN}${pagePath(1)}`,
+    ...TOPICS.map(({ slug }) => `${ORIGIN}/${slug}/`),
     ...stationUrls.map(url => `${ORIGIN}${url}`),
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -285,7 +285,7 @@ ${urls.map((url, index) => `  <url>
     <loc>${url}</loc>
     <lastmod>${lastmodDate}</lastmod>
     <changefreq>daily</changefreq>
-    <priority>${index === 0 ? "1.0" : index < totalPages ? "0.8" : "0.9"}</priority>
+    <priority>${index === 0 ? "1.0" : "0.9"}</priority>
   </url>`).join("\n")}
 </urlset>
 `;
@@ -492,7 +492,7 @@ async function build() {
 ${TOPICS.map((t) => `- [${t.label}推荐](${ORIGIN}/${t.slug}/)`).join("\n")}
 `;
   await atomicWrite(path.join(ROOT, "llms.txt"), llmsTxt);
-  await atomicWrite(path.join(ROOT, "sitemap.xml"), renderSitemap(totalPages, updatedDate, topicPages.map(p => p.path), indexedStationUrls));
+  await atomicWrite(path.join(ROOT, "sitemap.xml"), renderSitemap(updatedDate, indexedStationUrls));
   process.stdout.write(`已生成 ${totalPages} 页站点目录、${TOPICS.length} 个模型专题（${topicPages.length} 页）、${slugByRank.size} 个站点档案页（其中 ${indexedStationUrls.length} 个含逐模型报价入 Sitemap）；数据池 ${sites.length} 家，数据日期 ${updatedDate}\n`);
 }
 

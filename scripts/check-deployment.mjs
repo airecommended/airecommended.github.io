@@ -15,6 +15,7 @@ const date = html => {
 
 async function digest(load) {
   const pages = await Promise.all(['', 'sitemap.xml', 'llms.txt', 'gpt-zhongzhuanzhan/'].map(load));
+  if (/\/page\/\d+\//.test(pages[1])) throw new Error('Unexpected pagination in sitemap.xml');
   return createHash('sha256').update(pages.join('\0')).digest('hex');
 }
 

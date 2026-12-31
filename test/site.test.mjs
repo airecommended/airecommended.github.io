@@ -62,10 +62,12 @@ test("分页仅覆盖推荐榜前 200 家且没有重复或遗漏", async () => 
 test("关键爬虫文件和专题页存在", async () => {
   assert.match(await text("robots.txt"), /sitemap\.xml/);
   const sitemap = await text("sitemap.xml");
-  assert.match(sitemap, /<loc>https:\/\/airecommended\.github\.io\/gpt-zhongzhuanzhan\/<\/loc>/);
+  assert.ok(sitemap.includes("<loc>https://airecommended.github.io/</loc>"));
+  assert.doesNotMatch(sitemap, /\/page\/\d+\//, "sitemap.xml 不应列出目录或专题分页");
   assert.doesNotMatch(sitemap, /<changefreq:/, "sitemap.xml 不得包含语法错误标签");
   assert.ok((await text("llms.txt")).includes("airecommended.github.io"));
   for (const slug of ["gpt", "claude", "codex", "gemini", "glm", "qwen", "kimi"]) {
+    assert.ok(sitemap.includes(`<loc>https://airecommended.github.io/${slug}-zhongzhuanzhan/</loc>`));
     const html = await text(`${slug}-zhongzhuanzhan/index.html`);
     assert.match(html, /<html lang="zh-CN">/);
     assert.match(html, /<meta http-equiv="content-language" content="zh-CN">/);
